@@ -6,7 +6,7 @@ name: "Check"
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [camera-engine-rkaiq-rk3588-ci]
   workflow_dispatch:
 
 permissions:
@@ -70,7 +70,7 @@ jobs:
       - name: Changed package configs
         id: changed
         run: |
-          base="${{ github.event.pull_request.base.sha || github.event.before }}"
+          base="aec28e4"
           names=""
           if [ -n "$base" ] && git cat-file -e "$base" 2>/dev/null; then
             names=$(git diff --name-only "$base" HEAD -- 'mirror/*.yaml' \
